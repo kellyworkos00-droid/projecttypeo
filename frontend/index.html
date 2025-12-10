@@ -3,82 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kelly OS · Tasks</title>
+  <meta name="description" content="Kelly OS - A modern task management system" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Kelly OS · Task Management</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" role="banner">
     <div class="brand">
-      <span class="logo">◆</span>
+      <div class="logo" title="Kelly OS" aria-label="Kelly OS Logo">◆</div>
       <div>
         <p class="eyebrow">Kelly OS</p>
         <h1>Task Management</h1>
       </div>
     </div>
-    <div class="filters">
-      <input id="search" type="search" placeholder="Search tasks" />
-      <select id="statusFilter">
+    <div class="filters" role="search">
+      <input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+      <select id="statusFilter" aria-label="Filter by status">
         <option value="">Any status</option>
         <option value="todo">To do</option>
         <option value="in_progress">In progress</option>
         <option value="done">Done</option>
       </select>
-      <select id="priorityFilter">
+      <select id="priorityFilter" aria-label="Filter by priority">
         <option value="">Any priority</option>
         <option value="low">Low</option>
         <option value="medium">Medium</option>
         <option value="high">High</option>
       </select>
-      <button id="refresh">Refresh</button>
+      <button id="refresh" aria-label="Refresh task list">Refresh</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="panel">
-      <h2>Create Task</h2>
+  <main class="layout" role="main">
+    <section class="panel" role="region" aria-labelledby="createTitle">
+      <h2 id="createTitle">Create Task</h2>
       <form id="createForm" class="stack">
-        <label>Title <input name="title" required maxlength="255" /></label>
-        <label>Description <textarea name="description" maxlength="2000"></textarea></label>
+        <label for="title">Title <input id="title" name="title" required maxlength="255" aria-required="true" /></label>
+        <label for="description">Description <textarea id="description" name="description" maxlength="2000"></textarea></label>
         <div class="row">
-          <label>Status
-            <select name="status">
+          <label for="status">Status
+            <select id="status" name="status">
               <option value="todo">To do</option>
               <option value="in_progress">In progress</option>
               <option value="done">Done</option>
             </select>
           </label>
-          <label>Priority
-            <select name="priority">
+          <label for="priority">Priority
+            <select id="priority" name="priority">
               <option value="low">Low</option>
               <option value="medium" selected>Medium</option>
               <option value="high">High</option>
             </select>
           </label>
         </div>
-        <label>Due date <input name="due_date" type="datetime-local" /></label>
-        <label>Tags (comma separated) <input name="tags" /></label>
-        <button type="submit">Create</button>
-        <p id="formMessage" class="hint"></p>
+        <label for="due_date">Due date <input id="due_date" name="due_date" type="datetime-local" /></label>
+        <label for="tags">Tags (comma separated) <input id="tags" name="tags" placeholder="e.g., urgent, frontend" /></label>
+        <button type="submit" aria-label="Create new task">Create Task</button>
+        <p id="formMessage" class="hint" role="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section class="panel">
+    <section class="panel" role="region" aria-labelledby="tasksTitle">
       <div class="panel-head">
-        <h2>Tasks</h2>
-        <span id="count" class="hint"></span>
+        <h2 id="tasksTitle">Tasks</h2>
+        <span id="count" class="hint" aria-live="polite"></span>
       </div>
-      <div id="tasks" class="grid"></div>
+      <div id="tasks" class="grid" role="list"></div>
     </section>
   </main>
 
   <template id="taskCard">
-    <article class="card">
+    <article class="card" role="listitem">
       <div class="card-head">
         <div>
-          <p class="eyebrow status"></p>
+          <p class="status"></p>
           <h3 class="title"></h3>
         </div>
-        <button class="delete" title="Delete">✕</button>
+        <button class="delete" type="button" title="Delete task" aria-label="Delete task">✕</button>
       </div>
       <p class="description"></p>
       <p class="meta"></p>
