@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelly OS · Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <p class="eyebrow">Kelly OS</p>
+        <h1>Task Management</h1>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search tasks" />
+      <select id="statusFilter">
+        <option value="">Any status</option>
+        <option value="todo">To do</option>
+        <option value="in_progress">In progress</option>
+        <option value="done">Done</option>
+      </select>
+      <select id="priorityFilter">
+        <option value="">Any priority</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button id="refresh">Refresh</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Create Task</h2>
+      <form id="createForm" class="stack">
+        <label>Title <input name="title" required maxlength="255" /></label>
+        <label>Description <textarea name="description" maxlength="2000"></textarea></label>
+        <div class="row">
+          <label>Status
+            <select name="status">
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label>Due date <input name="due_date" type="datetime-local" /></label>
+        <label>Tags (comma separated) <input name="tags" /></label>
+        <button type="submit">Create</button>
+        <p id="formMessage" class="hint"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Tasks</h2>
+        <span id="count" class="hint"></span>
+      </div>
+      <div id="tasks" class="grid"></div>
+    </section>
+  </main>
+
+  <template id="taskCard">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow status"></p>
+          <h3 class="title"></h3>
+        </div>
+        <button class="delete" title="Delete">✕</button>
+      </div>
+      <p class="description"></p>
+      <p class="meta"></p>
+      <div class="tags"></div>
+      <div class="row">
+        <label>Status
+          <select class="statusSelect">
+            <option value="todo">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Priority
+          <select class="prioritySelect">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
