@@ -7,3 +7,10 @@ venv/
 .idea/
 .vscode/
 node_modules/
+.vercel/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.egg
+
