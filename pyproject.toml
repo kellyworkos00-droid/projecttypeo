@@ -22,7 +22,7 @@ dev = [
 ]
 
 [project.scripts]
-app = "backend.main:app"
+kelly-os = "wsgi:app"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

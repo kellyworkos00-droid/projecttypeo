@@ -1,22 +1,9 @@
 {
   "buildCommand": "pip install -r requirements.txt",
+  "devCommand": "uvicorn backend.main:app --reload --host 0.0.0.0",
   "env": {
     "PYTHONUNBUFFERED": "1"
   },
-  "functions": {
-    "api/index.py": {
-      "memory": 1024,
-      "maxDuration": 60
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/frontend/$1"
-    }
-  ]
+  "cleanUrls": true,
+  "public": "frontend"
 }
