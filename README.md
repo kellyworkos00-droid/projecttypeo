@@ -23,6 +23,24 @@ Kelly OS is a lightweight task management system with a FastAPI backend, SQLite 
    ```
 4. Open the UI at http://localhost:8000/ui. API routes live under `/api`.
 
+## Deployment to Vercel
+
+Kelly OS is configured for deployment on Vercel with serverless functions.
+
+### Prerequisites
+- Vercel account (https://vercel.com)
+- GitHub repository connected to Vercel
+
+### Deploy
+1. Push your code to GitHub
+2. Import the repository in Vercel dashboard
+3. Vercel will auto-detect FastAPI and deploy with:
+   - Backend API as serverless functions via `api/index.py`
+   - Frontend static files from `frontend/` directory
+4. Your app will be live at `your-project.vercel.app`
+
+**Note**: SQLite database will reset on each deployment. For persistent storage, configure a database service (PostgreSQL, MongoDB, etc.) and update the connection string in `backend/database.py`.
+
 ## API Notes
 - List tasks: `GET /api/tasks?status_filter=&priority_filter=&search=`
 - Create task: `POST /api/tasks`
@@ -38,5 +56,8 @@ pytest
 
 ## Project Structure
 - `backend/` — FastAPI app, models, schemas, CRUD
+- `api/` — Vercel serverless entrypoint (`api/index.py`)
 - `frontend/` — static UI assets served from `/ui`
 - `tests/` — pytest suite for task flows
+- `vercel.json` — Vercel deployment configuration
+- `pyproject.toml` — Python project metadata
